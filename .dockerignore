@@ -1,0 +1,13 @@
+.git
+.agents
+.aws
+.codex
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+build
+dist
+src/*.egg-info
+data
+runs

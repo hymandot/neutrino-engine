@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training dashboard · Neutrino Engine</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">Neutrino Engine</div>
+      <div class="header-row">
+        <h1>Training dashboard</h1>
+        <span id="status" role="status">Connecting</span>
+      </div>
+    </header>
+    <section class="summary" aria-label="Latest training metrics">
+      <article><span>Loss</span><strong id="loss-value">—</strong></article>
+      <article><span>Accuracy</span><strong id="accuracy-value">—</strong></article>
+      <article><span>Gradient norm</span><strong id="gradient-value">—</strong></article>
+      <article><span>Optimizer step</span><strong id="step-value">—</strong></article>
+    </section>
+    <section class="progress" aria-label="Epoch progress">
+      <div><strong id="progress-label">Waiting for training</strong><span id="batch-label"></span></div>
+      <progress id="progress-bar" max="1" value="0" aria-labelledby="progress-label"></progress>
+    </section>
+    <section aria-labelledby="charts-heading">
+      <div class="toolbar">
+        <h2 id="charts-heading">Learning curves</h2>
+        <div class="controls">
+          <label for="range">Steps</label>
+          <select id="range">
+            <option value="0">All</option>
+            <option value="100">Last 100</option>
+            <option value="500">Last 500</option>
+          </select>
+          <label for="smoothing">Smoothing</label>
+          <input id="smoothing" type="range" min="1" max="25" value="1">
+          <output id="smoothing-value" for="smoothing">1</output>
+          <button id="pause" type="button" aria-pressed="false">Pause updates</button>
+        </div>
+      </div>
+      <div class="charts">
+        <article><h3>Loss</h3><canvas id="loss-chart" role="img" aria-label="Training and validation loss by optimizer step"></canvas></article>
+        <article><h3>Accuracy</h3><canvas id="accuracy-chart" role="img" aria-label="Training and validation accuracy by optimizer step"></canvas></article>
+        <article><h3>Gradient norm</h3><canvas id="gradient-chart" role="img" aria-label="Gradient norm before clipping by optimizer step"></canvas></article>
+      </div>
+      <p class="legend"><span class="legend-train">Training</span><span class="legend-validation">Validation</span><span>Horizontal axis · optimizer step</span></p>
+    </section>
+    <section aria-labelledby="history-heading">
+      <h2 id="history-heading">Epoch history</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Epoch</th><th>Steps</th><th>Training loss</th><th>Training accuracy</th><th>Validation loss</th><th>Validation accuracy</th></tr></thead>
+          <tbody id="history"><tr><td colspan="6">No completed epochs yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

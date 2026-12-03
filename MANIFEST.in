@@ -1,0 +1,5 @@
+include Dockerfile LICENSE README.md .dockerignore
+include .github/workflows/ci.yml
+recursive-include docs *.md *.png *.json
+recursive-include examples *.py *.txt
+recursive-include requirements *.txt
