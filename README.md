@@ -6,6 +6,8 @@ optimizers are implemented in this repository. The command line trains CNN
 classifiers on MNIST and CIFAR-10 and a decoder-only Transformer on UTF-8 text.
 A browser dashboard follows training as it happens.
 
+Maintained by [HymanCodes](https://github.com/hymandot).
+
 ## Quick start
 
 ```sh

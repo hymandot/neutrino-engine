@@ -212,7 +212,7 @@ def test_dashboard_event_cursor_skips_partial_and_malformed_lines(tmp_path: Path
     logger({"kind": "step", "step": 1})
     current = read_events(log, 0)
     with log.open("ab") as stream:
-        stream.write(b'invalid\n{"kind":"epoch","step":')
+        stream.write(b'invalid\n{"kind":"step","loss":1e1000}\n{"kind":"epoch","step":')
     partial = read_events(log, current["offset"])
     assert partial["events"] == []
     with log.open("ab") as stream:

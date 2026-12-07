@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
@@ -32,8 +33,8 @@ def read_events(path: Path, offset: int, limit: int = 2000) -> dict[str, Any]:
                     stream.seek(start)
                     break
                 try:
-                    event = json.loads(line, parse_constant=_invalid_constant)
-                except (ValueError, UnicodeError):
+                    event = json.loads(line, parse_constant=_invalid_constant, parse_float=_finite_float)
+                except (ValueError, RecursionError):
                     continue
                 if isinstance(event, dict) and event.get("kind") in ("step", "epoch"):
                     events.append(event)
@@ -44,6 +45,13 @@ def read_events(path: Path, offset: int, limit: int = 2000) -> dict[str, Any]:
 
 def _invalid_constant(token: str) -> None:
     raise ValueError(f"Invalid numeric constant {token}")
+
+
+def _finite_float(token: str) -> float:
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("Event value is outside the finite floating-point range")
+    return value
 
 
 def create_server(log_path: str | Path, host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
