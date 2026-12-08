@@ -14,7 +14,6 @@ python3 -m venv .venv
 python -m pip install -r requirements/dev.txt
 python -m pip install --no-build-isolation --no-deps -e .
 neutrino gradcheck
-pytest -m "not torch"
 ```
 
 For runtime only, install `requirements/runtime.txt` and then run
@@ -110,6 +109,10 @@ print(model(Tensor(features)).data.argmax(axis=-1))
   evaluation, JSONL logging, and atomic checkpoint replacement.
 - `gradcheck` compares an analytic gradient against central finite differences.
   PyTorch is imported only by optional verification and benchmark code.
+
+## Architecture
+
+[`src/neutrino/tensor.py`](src/neutrino/tensor.py) combines NumPy kernels with the dynamic differentiation graph. [`src/neutrino/nn/`](src/neutrino/nn) provides layers, and [`src/neutrino/models.py`](src/neutrino/models.py) assembles the image and text models. [`src/neutrino/training.py`](src/neutrino/training.py) implements the training loop and records metrics. The dashboard reads the JSONL log from the selected run directory.
 
 ## Verification and Docker
 
