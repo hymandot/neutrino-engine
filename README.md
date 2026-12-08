@@ -1,12 +1,12 @@
 # Neutrino Engine
 
-Neutrino Engine is a CPU deep learning framework for Python 3.11 and newer. Its
-NumPy tensor kernels, dynamic reverse-mode autodiff, neural network layers, and
-optimizers are implemented in this repository. The command line trains CNN
-classifiers on MNIST and CIFAR-10 and a decoder-only Transformer on UTF-8 text.
-A browser dashboard follows training as it happens.
+[![Build and tests](https://github.com/hymandot/neutrino-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hymandot/neutrino-engine/actions/workflows/ci.yml)
 
-## Quick start
+Neutrino Engine is a CPU deep learning framework for Python 3.11+. Its NumPy-backed tensors build a reverse-mode autodiff graph as operations run. The repository includes the layers, optimizers, and training loop used by its image classifiers and character-level Transformer.
+
+[Architecture](docs/architecture.md) · [Autodiff and layer math](docs/mathematics.md) · [Recorded verification](docs/verification.md)
+
+## Install and check gradients
 
 ```sh
 python3 -m venv .venv
@@ -22,7 +22,9 @@ For runtime only, install `requirements/runtime.txt` and then run
 Python 3.11–3.14. The optional CPU PyTorch lock targets Linux x86-64 with
 Python 3.11–3.13.
 
-## Train, evaluate, and infer
+## Train a model
+
+### Image classification
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
@@ -53,6 +55,8 @@ The checkpoint restores the saved architecture, optimizer, batch settings, and
 random state. `--epochs` on resume counts additional epochs. Keep cached data
 available or pass `--download` again.
 
+### Character-level text generation
+
 ```sh
 neutrino train text --text examples/tiny_corpus.txt --context 24 --dimensions 32 \
   --layers 1 --heads 4 --batch-size 16 --epochs 5 --run-dir runs/text
@@ -68,17 +72,17 @@ characters in the saved vocabulary. Generation supports `--top-k` and
 `--temperature 0` for greedy decoding. A short corpus verifies the workflow.
 Text quality depends on the corpus, model size, and training time.
 
-Run the dashboard in a second shell while training or open a completed log.
+## Inspect a training run
+
+Start the dashboard in a second shell during training, or point it at a completed run.
 
 ```sh
 neutrino dashboard runs/mnist/metrics.jsonl
 ```
 
-Open [localhost:8765](http://127.0.0.1:8765). The dashboard displays live loss,
-accuracy, gradient norm before clipping, batch progress, and epoch history.
-Use the step range, smoothing control, or pause button to inspect the curves.
-The log is JSON Lines and can be read after training ends. See the
-[dashboard capture from the MNIST subset run](docs/dashboard.png).
+Open [localhost:8765](http://127.0.0.1:8765) to follow loss, accuracy, gradient norm before clipping, and batch progress. The JSON Lines log remains readable after training ends.
+
+![Loss, accuracy, and gradient norms from an MNIST subset run](docs/dashboard.png)
 
 ## Python API
 
@@ -137,5 +141,4 @@ docker run --rm -p 127.0.0.1:8765:8765 -v "$PWD/runs:/workspace/runs:ro" \
   neutrino-engine dashboard runs/mnist/metrics.jsonl --host 0.0.0.0
 ```
 
-[Architecture](docs/architecture.md) · [Mathematical reference](docs/mathematics.md) ·
-[MIT License](LICENSE)
+[MIT license](LICENSE)
